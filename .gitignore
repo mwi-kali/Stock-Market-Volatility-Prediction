@@ -1,8 +1,8 @@
-data/
-*.egg-info
-logs/
-mlruns
-*.pyc
 __pycache__/
-trained_models/
+*.py[cod]
 .venv/
+.env
+.ipynb_checkpoints/
+.ruff_cache/
+.DS_Store
+/data/raw/
