@@ -1,0 +1,50 @@
+[project]
+name = "stock-market-volatility-prediction"
+version = "1.0.0"
+description = "Next week volatility forecasts for the S&P 500 and three stocks, with HAR-RV as the benchmark for GARCH, machine learning, pretrained time series models and macro and news signals."
+readme = "README.md"
+requires-python = ">=3.12"
+authors = [{ name = "Sharleen Mwikali Muoki" }]
+dependencies = [
+    "arch>=7.2",
+    "chronos-forecasting>=1.5.2",
+    "huggingface-hub>=0.33",
+    "ipykernel>=6.29",
+    "ipywidgets>=8.1",
+    "matplotlib>=3.10",
+    "nbclient>=0.10",
+    "nbformat>=5.10",
+    "numpy>=2.2",
+    "pandas>=2.3",
+    "scikit-learn>=1.6",
+    "scipy>=1.15",
+    "seaborn>=0.13",
+    "tabpfn>=2.1",
+    "threadpoolctl>=3.6",
+    "torch>=2.7",
+    "transformers>=4.53",
+]
+
+[dependency-groups]
+dev = [
+    "pre-commit>=4.2",
+    "ruff>=0.12",
+]
+
+[tool.uv]
+package = false
+exclude-newer = "2025-07-18T00:00:00Z"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "S"]
+ignore = ["E501"]
+
+[tool.ruff.lint.isort]
+no-sections = true
+
+[tool.ruff.lint.per-file-ignores]
+"notebooks/**" = ["S101"]
