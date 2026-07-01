@@ -1,6 +1,6 @@
 # Data sources
 
-Every file in `data/` ends on or before 11 July 2025 and was built from sources accessed between 15 and 17 July 2025. All three files use LF line endings and are committed, so the notebooks run offline. The pretrained models used by some notebooks are model weights and not data, and the last section covers the weights. When the environment moved to packages published by 20 January 2026, the data were left unchanged, so every notebook still scores the same 549 weeks and any change in a result comes from the packages or the models.
+Every file in `data/` ends on or before 11 July 2025 and was built from sources accessed between 15 and 17 July 2025. All three files use LF line endings and are committed, so the notebooks run offline. The pretrained models used by some notebooks are model weights and not data, and the last section covers the weights. When the environment moved to packages published by 20 January 2026 and again to 20 June 2026, the data were left unchanged, so every notebook still scores the same 549 weeks and any change in a result comes from the packages or the models.
 
 ## Daily returns and range variance (`daily_returns.csv`)
 
@@ -79,11 +79,12 @@ No archive of dated news headlines with terms that allow redistribution was foun
 
 ## Pretrained models
 
-The pretrained models are downloaded from Hugging Face into the local cache on the first run, each pinned to a revision published before the cutoff of the environment that first used it, 18 July 2025 for the first three and 20 January 2026 for Chronos-2. The weights are not committed.
+The pretrained models are downloaded from Hugging Face into the local cache on the first run, each pinned to a revision published before the cutoff of the environment that first used it, 18 July 2025 for Chronos-Bolt, TimesFM 2.0 and TabPFN, 20 January 2026 for Chronos-2 and 20 June 2026 for TimesFM 2.5. The weights are not committed.
 
 | Model | Repository and revision | Licence |
 |---|---|---|
 | Chronos-Bolt tiny and small | `amazon/chronos-bolt-tiny` at `059e58e2d88886bc5254bceb365ffe5c71bcc261`, `amazon/chronos-bolt-small` at `05b69b577bfe378003fc7b347058d99d2273e5f1` | Apache 2.0 |
 | TimesFM 2.0, 500M parameters | `google/timesfm-2.0-500m-pytorch` at `dc2443792ce5516872b89b37cf1bc058c3bf0c10` | Apache 2.0 |
 | Chronos-2, 120M parameters | `amazon/chronos-2` at `0f8a440441931157957e2be1a9bce66627d99c76`, a revision of 6 January 2026 | Apache 2.0 |
+| TimesFM 2.5, 231M parameters | `google/timesfm-2.5-200m-pytorch` at `1d952420fba87f3c6dee4f240de0f1a0fbc790e3`, a revision of 2 October 2025 | Apache 2.0 |
 | TabPFN v2 regressor | `Prior-Labs/TabPFN-v2-reg` at `213f8e38ec399a2a385fa46cab6f22b95cd90de8`, file `tabpfn-v2-regressor.ckpt` | Prior Labs License 1.1, Apache 2.0 with an added attribution requirement |
