@@ -20,6 +20,7 @@ dependencies = [
     "scikit-learn>=1.6",
     "scipy>=1.15",
     "seaborn>=0.13",
+    "statsforecast>=2.1.1",
     "tabpfn>=6.3",
     "threadpoolctl>=3.6",
     "timesfm[torch]>=2.0.1",
@@ -35,7 +36,7 @@ dev = [
 
 [tool.uv]
 package = false
-exclude-newer = "2026-06-20T00:00:00Z"
+exclude-newer = "2026-07-25T00:00:00Z"
 
 [tool.ruff]
 line-length = 100
