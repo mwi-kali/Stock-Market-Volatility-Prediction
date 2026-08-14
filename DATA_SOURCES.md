@@ -1,6 +1,6 @@
 # Data sources
 
-Every file in `data/` ends on or before 11 July 2025 and was built from sources accessed between 15 and 17 July 2025. All three files use LF line endings and are committed, so the notebooks run offline. The pretrained models used by some notebooks are model weights and not data, and the last section covers the weights. When the environment moved to packages published by 20 January 2026 and again to 20 June 2026, the data were left unchanged, so every notebook still scores the same 549 weeks and any change in a result comes from the packages or the models.
+Every file in `data/` ends on or before 11 July 2025 and was built from sources accessed between 15 and 17 July 2025. All three files use LF line endings and are committed, so the notebooks run offline. The pretrained models used by some notebooks are model weights and not data, and the last section covers the weights. When the environment moved to packages published by 20 January 2026, 20 June 2026 and 25 July 2026, the data were left unchanged, so every notebook still scores the same 549 weeks and any change in a result comes from the packages or the models.
 
 ## Daily returns and range variance (`daily_returns.csv`)
 
