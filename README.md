@@ -76,22 +76,26 @@ In January 2026 the environment moved to packages published by 20 January 2026, 
 
 In June 2026 the environment moved again, to packages published by 20 June 2026, with uv 0.11.23 and Python 3.13.14. Most results reproduced to the printed decimals. scikit-learn 1.9 changed the histogram gradient boosting results, for example Exxon Mobil's QLIKE from 0.414 to 0.420, without changing any conclusion about boosting. TabPFN moved by up to 0.009 under version 8.0.8 of its package, and the joint Chronos-2 test moved in the third decimal because the newer package needs the same covariates for every series in a joint call.
 
-TimesFM 2.5, whose package reached PyPI in June 2026, reads the calendar through XReg, an in context linear regression on known future values. It needs one to two minutes of CPU time for every 550 forecasts, so it is scored on every fourth weekly origin, 138 weeks per series, against the other models on the same weeks.
+TimesFM 2.5, whose package reached PyPI in June 2026, reads the calendar through XReg, an in context linear regression on known future values. It was first scored on every fourth week because of its CPU cost. In July 2026, compiled for batches of 32 series, it runs about four times faster, and the calendar version is scored on all 549 weeks like every other model. TimesFM 2.5 without the calendar and the Chronos-2 comparison stay on every fourth week to keep the whole run under 18 minutes.
 
-| Model, 138 weeks | S&P 500 | NVIDIA | JPMorgan Chase | Exxon Mobil |
+| Model, 549 weeks | S&P 500 | NVIDIA | JPMorgan Chase | Exxon Mobil |
 |---|---|---|---|---|
-| HAR-RV | 0.478 | 0.641 | 0.554 | 0.401 |
-| Range HAR-RV | 0.433 | 0.614 | 0.494 | 0.486 |
-| Ridge on 18 features | 0.464 | 0.508 | 0.539 | 0.424 |
-| Chronos-2 with calendar and range covariates | 0.479 | 0.555 | 0.570 | 0.479 |
-| TimesFM 2.5, zero shot | 0.515 | 0.724 | 0.553 | 0.483 |
-| TimesFM 2.5 with the calendar through XReg | 0.516 | 0.490 | 0.567 | 0.468 |
+| HAR-RV | 0.456 | 0.554 | 0.566 | 0.409 |
+| Ridge on 18 features | 0.412 | 0.455 | 0.480 | 0.363 |
+| Chronos-2 with calendar and range covariates | 0.467 | 0.525 | 0.537 | 0.405 |
+| TimesFM 2.5 with the calendar through XReg | 0.471 | 0.445 | 0.528 | 0.408 |
 
-The calendar takes TimesFM 2.5 from the worst NVIDIA score on these weeks to the best, and cuts its underprediction of NVIDIA's earnings weeks from a factor of 7.902 to 2.656, below ridge's 3.037. Every 95% block bootstrap interval for TimesFM 2.5 with the calendar against HAR-RV, ridge and Chronos-2 includes zero, so on 138 weeks it cannot be told apart from any of the three. Its 10% to 90% band holds 0.761 to 0.804 of the weeks.
+With the calendar TimesFM 2.5 has the lowest NVIDIA score in the project and cuts its underprediction of NVIDIA's earnings weeks from a factor of 4.369 to 1.478, closer to 1 than ridge's 1.730. For NVIDIA it beats HAR-RV with a 95% block bootstrap interval that excludes zero and cannot be told apart from ridge. For the S&P 500 and JPMorgan Chase ridge still beats it significantly, and on the 138 shared weeks no difference from Chronos-2 passes the test. Without the calendar it is the worst NVIDIA model on those weeks. Its 10% to 90% band holds 0.772 to 0.809 of the weeks.
+
+### Statsforecast 2.1 on the classical side
+
+In July 2026 the environment moved to packages published by 25 July 2026, with uv 0.11.32. Python 3.13.15 came out only on 5 August 2026, so the environment stays on Python 3.13.14. `statsforecast` 2.1 requires pandas below 3.0, so pandas went back from 3.0.3 to 2.3.3, and no earlier result changed.
+
+The new release replaces Numba with compiled C++, adds t and other error distributions to its state space models and a `conformal_error` method for intervals. Its GARCH(1,1) fits as fast as `arch` and agrees with it on a well behaved window, but refitted every week its optimiser lands on a corner with almost no persistence in 0.226 of the S&P 500 fits and 0.259 of Exxon Mobil's, which makes it the worst model for those two series (QLIKE 0.628 and 0.537). Exponential smoothing of the weekly log variance is behind HAR-RV for every series, t errors leave its point forecast unchanged, and the conformal intervals cover 0.749 to 0.761 of the weeks against 0.783 to 0.803 for the native normal intervals. Nothing in the release changes the ranking.
 
 ## The notebooks
 
-Read the notebooks in this order. Each one reads its data from `data/` and rebuilds every model it needs with seed 42, so any notebook also runs on its own. The run times come from the committed run on a laptop CPU, about 15 minutes for the whole set, and move with the load on the machine.
+Read the notebooks in this order. Each one reads its data from `data/` and rebuilds every model it needs with seed 42, so any notebook also runs on its own. The run times come from the committed run on a laptop CPU, about 17 minutes for the whole set, and move with the load on the machine.
 
 | Notebook | Question it answers | Run time |
 |---|---|---|
@@ -103,7 +107,8 @@ Read the notebooks in this order. Each one reads its data from `data/` and rebui
 | [Zero Shot Forecasts from TimesFM 2.0](notebooks/Stock_Market_Volatility_Prediction_Zero_Shot_Forecasts_from_TimesFM_2.ipynb) | Does a larger pretrained model beat Chronos-Bolt, HAR-RV and ridge, do the pretrained models agree, do averages help, and what does each forecast cost? | 1 to 2 minutes after the first download |
 | [Scoring the Example Weeks](notebooks/Stock_Market_Volatility_Prediction_Scoring_the_Example_Weeks.ipynb) | What did ridge forecast for six named weeks from the calm of 2017 to the tariff shock of 2025, what drove each forecast, and does sizing a position by the forecast cut drawdowns? | about 5 seconds |
 | [Chronos-2 with Calendar Covariates](notebooks/Stock_Market_Volatility_Prediction_Chronos_2_with_Calendar_Covariates.ipynb) | Does Chronos-2 with the earnings and FOMC calendar as known future covariates and the range variance as a past covariate beat Chronos-Bolt, HAR-RV and ridge, does forecasting the series jointly help, and does anything change for the decision? | 6 to 10 minutes, most of it the covariate runs |
-| [Zero Shot Forecasts from TimesFM 2.5](notebooks/Stock_Market_Volatility_Prediction_Zero_Shot_Forecasts_from_TimesFM_2_5.ipynb) | Does TimesFM 2.5 with the earnings and FOMC calendar through XReg beat HAR-RV, ridge and Chronos-2 on every fourth week, does the calendar fix the earnings weeks, and are its bands calibrated? | 4 to 6 minutes |
+| [Zero Shot Forecasts from TimesFM 2.5](notebooks/Stock_Market_Volatility_Prediction_Zero_Shot_Forecasts_from_TimesFM_2_5.ipynb) | Does TimesFM 2.5 with the earnings and FOMC calendar through XReg beat HAR-RV and ridge on all 549 weeks and Chronos-2 on every fourth week, does the calendar fix the earnings weeks, and are its bands calibrated? | 2 to 4 minutes |
+| [Statsforecast 2.1 Baselines](notebooks/Stock_Market_Volatility_Prediction_Statsforecast_2_1_Baselines.ipynb) | Is the C++ GARCH of statsforecast 2.1 a faster or better GARCH than arch, do t errors help exponential smoothing of the weekly variance, and are the new conformal intervals calibrated? | 1 to 2 minutes |
 
 ## Quickstart
 
@@ -132,7 +137,8 @@ Stock-Market-Volatility-Prediction/
 │   ├── Stock_Market_Volatility_Prediction_Zero_Shot_Forecasts_from_TimesFM_2.ipynb
 │   ├── Stock_Market_Volatility_Prediction_Scoring_the_Example_Weeks.ipynb
 │   ├── Stock_Market_Volatility_Prediction_Chronos_2_with_Calendar_Covariates.ipynb
-│   └── Stock_Market_Volatility_Prediction_Zero_Shot_Forecasts_from_TimesFM_2_5.ipynb
+│   ├── Stock_Market_Volatility_Prediction_Zero_Shot_Forecasts_from_TimesFM_2_5.ipynb
+│   └── Stock_Market_Volatility_Prediction_Statsforecast_2_1_Baselines.ipynb
 ├── .gitattributes
 ├── .gitignore
 ├── .pre-commit-config.yaml
@@ -148,9 +154,9 @@ Stock-Market-Volatility-Prediction/
 | Part | Choice |
 |---|---|
 | Language | Python 3.12 and 3.13 |
-| Environment | uv with `uv.lock`, `package = false`, dependencies as published by 20 June 2026 |
+| Environment | uv with `uv.lock`, `package = false`, dependencies as published by 25 July 2026 |
 | Data | pandas, NumPy, SciPy |
-| Volatility models | arch (GARCH and GJR-GARCH), least squares HAR-RV in NumPy |
+| Volatility models | arch (GARCH and GJR-GARCH), statsforecast (GARCH and ETS), least squares HAR-RV in NumPy |
 | Machine learning | scikit-learn (ridge, histogram gradient boosting, permutation importance), threadpoolctl, TabPFN |
 | Pretrained time series models | chronos-forecasting (Chronos-Bolt and Chronos-2), Hugging Face transformers (TimesFM 2.0), timesfm (TimesFM 2.5, with XReg on the CPU build of JAX), PyTorch on the CPU |
 | Plots | seaborn on matplotlib |
@@ -159,8 +165,8 @@ Stock-Market-Volatility-Prediction/
 
 ## What to do with this
 
-The forecasts help size risk for the coming week. Ridge on the volatility history, the range variance and the earnings calendar is the forecast to use when QLIKE is the measure, Chronos-2 with the same calendar is the pretrained model to use when a calibrated band matters more than the point forecast, TimesFM 2.5 with the calendar through XReg is the one to try first for a single stock with dated results, HAR-RV is the safer choice when the largest weeks matter most, and a volatility target built on HAR-RV cut the worst drawdown of the S&P 500 by about a quarter in this sample.
+The forecasts help size risk for the coming week. Ridge on the volatility history, the range variance and the earnings calendar is the forecast to use when QLIKE is the measure. TimesFM 2.5 with the same calendar through XReg is the pretrained model to use, since it matches ridge for a stock whose largest weeks are dated results, as NVIDIA's are, and gives a calibrated band without any fitting. HAR-RV is the safer choice when the largest weeks matter most, and a volatility target built on HAR-RV cut the worst drawdown of the S&P 500 by about a quarter in this sample. For GARCH refits at every week `arch` is the library to rely on, since the `statsforecast` 2.1 GARCH fell into degenerate fits on these series.
 
-Four series cover one index and three very large American companies over ten and a half years of forecasts, so nothing here speaks for small companies, other markets or other horizons. The target is built from daily data and is far noisier than realised variance from intraday prices, so many differences between models stay inside the noise. No model foresaw the size of March 2020 or April 2025, and the 80% bands missed half of the six example weeks, each one a shock that kept building. The VIX and headline sentiment were left out for licence reasons, and the macro and news signals that could be used added nothing. TimesFM 2.5 was scored on a quarter of the weeks because of its CPU cost, so its comparison is the least certain in the project. The strategy results ignore costs, dividends and taxes and rest on one decade.
+Four series cover one index and three very large American companies over ten and a half years of forecasts, so nothing here speaks for small companies, other markets or other horizons. The target is built from daily data and is far noisier than realised variance from intraday prices, so many differences between models stay inside the noise. No model foresaw the size of March 2020 or April 2025, and the 80% bands missed half of the six example weeks, each one a shock that kept building. The VIX and headline sentiment were left out for licence reasons, and the macro and news signals that could be used added nothing. The strategy results ignore costs, dividends and taxes and rest on one decade.
 
 Nothing in this project is investment advice. The notebooks describe past data and models, and no forecast or strategy here should be the basis of a decision to buy or sell anything.
